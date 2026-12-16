@@ -40,7 +40,7 @@ function render() {
             		ctx_bg.fillStyle = 'white';
             		drawBlock( x, y);
                 }else if(board[ y ][ x ] <= 22){	//横列揃いした後のマスならば緑色に変える
-                	ctx_bg.fillStyle = 'ff6';
+                	ctx_bg.fillStyle = 'yellow';
                 	drawBlock( x, y);
                 }else if(board[ y ][ x ] <= 33){	//横列揃いした後のマスならば黄色に変える
                 	ctx_bg.fillStyle = 'yellow';

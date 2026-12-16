@@ -61,16 +61,12 @@ $(function(){
                            }catch(e){
                            alert(e.stack);
                            }
-                           }else{
-							sendUnityMessage("Raking:0:100");
-						   }
+                           }
 	});
 	$('#others_btn').bind(click, function() {
 //		$('#title').css('display', 'none');
-//		$('rs').css('display', 'block');
-//		location.href = 'http://qooga.com/app/';
-		sendUnityMessage("Openurl:" + 'http://qooga.com/app/');
-
+//		$('#others').css('display', 'block');
+		location.href = 'http://qooga.com/app/';
 	});
 
 	//各モードベストスコアの読込・表示
@@ -204,7 +200,22 @@ $(function(){
 });
 
 function gamen(){
-	setTimeout(function(){
+	var images = mino_images.concat(suzi_images);
+	var remaining = images.length;
+	var completed = {};
+
+	function finishLoading(src){
+		if(completed[src]){
+			return;
+		}
+		completed[src] = true;
+		remaining--;
+		if(remaining === 0){
+			setTimeout(showGame, 200);
+		}
+	}
+
+	function showGame(){
 		$('#content').css('display', 'block');
 	//中央表示
 	var gamen =	document.getElementById('content');
@@ -238,5 +249,25 @@ function gamen(){
 				gamen.style.top = screen.availHeight/2 - gamenHeight/2 + 'px';
 			}
 		}
-	},200);
+		document.getElementById('loading-screen').style.display = 'none';
+	}
+
+	if(remaining === 0){
+		showGame();
+		return;
+	}
+
+	for(var i = 0; i < images.length; i++){
+		(function(src){
+			var image = new Image();
+			image.onload = function(){
+				finishLoading(src);
+			};
+			image.onerror = function(){
+				console.error('画像の読み込みに失敗しました: ' + src);
+				finishLoading(src);
+			};
+			image.src = src;
+		})(images[i]);
+	}
 }

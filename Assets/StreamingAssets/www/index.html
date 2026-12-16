@@ -41,6 +41,25 @@
     transform: scale(calc(100vw / 640));
     transform-origin: 0 0;
   }
+
+  #loading-screen {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 10000;
+    background-color: #000;
+  }
+
+  #loading-screen img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    max-width: 80vw;
+    max-height: 80vh;
+    transform: translate(-50%, -50%);
+  }
 </style>
 
 <script>
@@ -59,6 +78,9 @@
 
 </head>
     <body onload=gamen();>
+    <div id="loading-screen">
+        <img src="img/qooga_320_480.png" alt="マドリス">
+    </div>
     <div id="content" style="display: block; margin: 0 auto;">
 			<div id = "title">
 				<div id = "beginner_btn" class = "title_btn btn"></div>
