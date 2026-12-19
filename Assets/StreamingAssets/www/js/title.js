@@ -200,9 +200,20 @@ $(function(){
 });
 
 function gamen(){
+	var loadingStartedAt = Date.now();
 	var images = mino_images.concat(suzi_images);
+	images =images.concat(next_images);
 	var remaining = images.length;
 	var completed = {};
+
+	function showGameWhenReady(){
+		var remainingTime = 500 - (Date.now() - loadingStartedAt);
+		if(remainingTime > 0){
+			setTimeout(showGame, remainingTime);
+		}else{
+			showGame();
+		}
+	}
 
 	function finishLoading(src){
 		if(completed[src]){
@@ -211,7 +222,7 @@ function gamen(){
 		completed[src] = true;
 		remaining--;
 		if(remaining === 0){
-			setTimeout(showGame, 200);
+			showGameWhenReady();
 		}
 	}
 
@@ -253,7 +264,7 @@ function gamen(){
 	}
 
 	if(remaining === 0){
-		showGame();
+		showGameWhenReady();
 		return;
 	}
 
