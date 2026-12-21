@@ -1660,7 +1660,7 @@ $('#retry').bind('touchstart', function(e) {
 	$('#twitter').css('display', 'none');
 	var url = $('#pause').attr('src');
 	if(url == './images/p_start.png'){
-	    alert("resart");
+	    //alert("resart");
 		$('#pause').attr("src",'./images/p_stop.png');
 		pause = false;
 		interval = setInterval( tick, 1000 );
